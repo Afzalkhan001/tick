@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fdashboard\u002Fdeposits\u002F[month]","\u002Fdashboard\u002Fstatements\u002F[month]","\u002Fdashboard\u002Fstatements\u002F[month]\u002Fdeposits.csv","\u002Fdashboard\u002Fstatements\u002F[month]\u002Finvoice","\u002Fsetup\u002Fagreement\u002F[signing]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
