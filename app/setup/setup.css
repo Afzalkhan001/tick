@@ -1,0 +1,282 @@
+.setup {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100 * var(--vh));
+  max-width: 88rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.setup > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 0;
+}
+
+.setup-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 36rem) minmax(0, 30rem);
+  justify-content: space-between;
+  gap: 3rem clamp(3rem, 8vw, 8rem);
+  align-items: center;
+  padding: 2rem 0 4rem;
+}
+
+.setup h1 {
+  font-size: clamp(2.5rem, 4.6vw, 4rem);
+  line-height: 1;
+}
+
+.setup h1 + p {
+  margin: 1.1rem 0 2.25rem;
+  color: var(--soft);
+  font-size: 1.125rem;
+}
+
+.passed {
+  margin-bottom: 1.25rem;
+}
+
+/* Fields */
+
+.field {
+  margin-bottom: 1.5rem;
+}
+
+.field label {
+  color: var(--soft);
+}
+
+.field input {
+  display: block;
+  width: 100%;
+  height: 3.25rem;
+  margin-top: 0.5rem;
+  padding: 0 1.1rem;
+  border: 1px solid #6b6557;
+  border-radius: 12px;
+  outline: 0;
+  background: var(--raised);
+  color: var(--cream);
+  caret-color: var(--gold-bright);
+  font: 500 1.625rem/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: border-color 0.2s;
+}
+
+.field input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--alert);
+  box-shadow: 0 0 0 1px var(--alert);
+}
+
+.field p {
+  margin-top: 0.55rem;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.field p[data-error="true"],
+.setup-problem {
+  color: var(--alert);
+}
+
+.setup-problem {
+  margin-bottom: 1.25rem;
+}
+
+/* Read out, while the same words show beside the field. */
+.setup-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.setup .sample {
+  margin: 2.75rem 0 0;
+}
+
+/* The ring */
+
+.ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+}
+
+.ring > svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: none;
+  stroke: var(--gold);
+  stroke-linejoin: round;
+}
+
+.ring circle {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.ring circle[data-state="now"] {
+  stroke: #8f8878;
+}
+
+.ring circle[data-state="done"] {
+  stroke: var(--gold);
+  stroke-width: 3;
+}
+
+.ring circle[data-newest="true"] {
+  animation: arc 0.9s cubic-bezier(0.5, 0, 0.2, 1) 0.2s both;
+}
+
+@keyframes arc {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+
+.ring > svg > path {
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 1 2;
+  animation: draw 0.8s cubic-bezier(0.6, 0, 0.2, 1) 1s both;
+}
+
+.ring ol {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--quiet);
+  font: 500 1.375rem/1.3 var(--display);
+}
+
+.ring li {
+  position: relative;
+}
+
+.ring li:has(svg) {
+  color: var(--soft);
+}
+
+.ring li[aria-current] {
+  color: var(--cream);
+}
+
+.ring li svg {
+  position: absolute;
+  top: 0.3em;
+  right: calc(100% + 0.75rem);
+  width: 1.1rem;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Agreement */
+
+.terms {
+  margin-bottom: 2rem;
+}
+
+.terms div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.15rem 1.5rem;
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.terms dd {
+  color: var(--soft);
+}
+
+.terms a {
+  color: var(--cream);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  white-space: nowrap;
+}
+
+.signing {
+  max-width: 44rem;
+  margin: auto;
+  padding: 3rem 0 6rem;
+}
+
+@media (max-width: 860px) {
+  .setup-main {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 2.25rem;
+    padding-top: 1rem;
+  }
+
+  .ring {
+    order: -1;
+    width: min(100%, 20rem);
+  }
+
+  /* While there is work to do, the ring shrinks to sit beside its steps. */
+  .ring[data-ticked="false"] {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    width: auto;
+    aspect-ratio: auto;
+  }
+
+  .ring[data-ticked="false"] > svg {
+    position: static;
+    width: 3.25rem;
+    stroke-width: 4;
+  }
+
+  .ring[data-ticked="false"] circle {
+    stroke-width: 5;
+  }
+
+  .ring[data-ticked="false"] circle[data-state="done"] {
+    stroke-width: 8;
+  }
+
+  .ring ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 1.1rem;
+    font-size: 1.0625rem;
+  }
+
+  .ring li svg {
+    position: static;
+    display: inline-block;
+    width: 0.9rem;
+    margin-left: 0.4rem;
+    vertical-align: baseline;
+  }
+}
+
+@media (max-width: 640px) {
+  .terms div {
+    grid-template-columns: 1fr;
+  }
+}

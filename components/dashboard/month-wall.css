@@ -1,0 +1,113 @@
+.wall-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  min-height: 3.25rem;
+}
+
+.wall-pick strong {
+  font: 500 2.25rem/1 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.wall-pick p {
+  color: var(--soft);
+}
+
+.wall-pick .status {
+  margin-left: 1rem;
+}
+
+.wall-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 1rem;
+}
+
+.wall-grid span {
+  padding-bottom: 0.15rem;
+  color: var(--quiet);
+  font-size: 0.875rem;
+}
+
+.wall-grid i {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 11;
+  border-radius: 8px;
+  background: var(--raised);
+  font-style: normal;
+}
+
+.wall-grid i::before {
+  content: "";
+  position: absolute;
+  inset: calc((1 - var(--h)) * 100%) 0 0;
+  background: var(--gold);
+  transform-origin: 0 100%;
+  transition: background-color 0.15s;
+  animation: fill 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--order) * 28ms) backwards;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.wall-grid i b {
+  position: absolute;
+  bottom: 0.3rem;
+  left: 0.5rem;
+  color: #14110a;
+  font: 600 0.9375rem/1.2 var(--display);
+}
+
+.wall-grid i[data-state="ahead"] {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.wall-grid i[data-state="ahead"] b {
+  color: var(--quiet);
+}
+
+.wall-grid i[data-state="returned"]::before {
+  background: var(--alert);
+}
+
+.wall-grid i[data-state="paused"]::before {
+  background: repeating-linear-gradient(-45deg, #8f8878 0 6px, #a69f8e 6px 12px);
+}
+
+.wall-grid i[data-on="true"] {
+  outline: 2px solid var(--cream);
+  outline-offset: 1px;
+}
+
+.wall-grid i[data-on="true"][data-state="deposited"]::before {
+  background: #ffe08a;
+}
+
+.wall:has(input:focus-visible) .wall-grid i[data-on="true"] {
+  outline-width: 4px;
+}
+
+@media (max-width: 640px) {
+  .wall-grid {
+    gap: 4px;
+  }
+
+  .wall-grid i {
+    aspect-ratio: 1;
+    border-radius: 6px;
+  }
+
+  .wall-grid i b {
+    left: 0.35rem;
+    font-size: 1rem;
+  }
+}
